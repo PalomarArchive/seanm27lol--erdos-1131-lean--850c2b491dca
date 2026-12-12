@@ -23,7 +23,9 @@ sources:
     url: https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/SOLUTION.md
     relationship: formalizes
 related_formalizations:
-  - title: "Ryan Pettry's Lean proof of the sharp first-order asymptotic"
+  - id: PALOMAR-2026-12-03-000011
+    relationship: independent
+    title: "Ryan Pettry's Lean proof of the sharp first-order asymptotic"
     url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000011
     note: "Separate formalization of a stronger result."
 automation:
