@@ -2,8 +2,6 @@ module
 
 public import Erdos1131.ChebyshevBound
 
-@[expose] public section
-
 /-!
 # Exact resolvent algebra for the Chebyshev comparison matrix
 
@@ -16,6 +14,8 @@ where `D_N = diag (2, 1, ..., 1, 7/6)`.  Factoring out its diagonal part gives
 the relative perturbation `chebY`; the inverse is then expanded through second
 order with the exact remainder already estimated in `ChebyshevBound`.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -2,8 +2,6 @@ module
 
 public import Mathlib
 
-@[expose] public section
-
 /-!
 # Unweighted moments of Chebyshev polynomials
 
@@ -11,6 +9,8 @@ The comparison-family Gram matrix uses Lebesgue measure, rather than the
 classical Chebyshev weight.  This file records the corresponding elementary
 moment calculation.
 -/
+
+@[expose] public section
 
 open scoped Interval
 open Polynomial
@@ -125,9 +125,9 @@ theorem integral_eval_T_nat (n : ℕ) :
     (∫ x in (-1 : ℝ)..1, (T ℝ (n : ℤ)).eval x) =
       if Even n then 2 / (1 - (n : ℝ) ^ 2) else 0 := by
   by_cases hn : Even n
-  · rw [if_pos hn, integral_eval_T_nat_of_even n hn]
+  · rw [ite_eq_left hn, integral_eval_T_nat_of_even n hn]
   · have hn' : Odd n := (Nat.not_even_iff_odd).mp hn
-    rw [if_neg hn, integral_eval_T_nat_of_odd n hn']
+    rw [ite_eq_right hn, integral_eval_T_nat_of_odd n hn']
 
 private lemma eval_T_mul_T (j k : ℕ) (x : ℝ) :
     (T ℝ (j : ℤ)).eval x * (T ℝ (k : ℤ)).eval x =
@@ -199,11 +199,11 @@ theorem integral_eval_T_mul_T_nat (j k : ℕ) :
       _ = |(j : ℝ) - (k : ℝ)| := by push_cast; rfl
   rw [integral_eval_T_mul_T_nat_raw]
   by_cases h : Even (j + k)
-  · simp only [if_pos h, if_pos (hparity.mpr h)]
+  · simp only [ite_eq_left h, ite_eq_left (hparity.mpr h)]
     rw [habs, sq_abs]
     push_cast
     ring
-  · simp only [if_neg h, if_neg (mt hparity.mp h)]
+  · simp only [ite_eq_right h, ite_eq_right (mt hparity.mp h)]
     norm_num
 
 end ChebyshevMoment

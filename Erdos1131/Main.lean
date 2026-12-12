@@ -5,8 +5,6 @@ public import Erdos1131.ChebyshevFirstOrder
 public import Erdos1131.ChebyshevGram
 public import Erdos1131.FiniteComparison
 
-@[expose] public section
-
 /-!
 # Erdős Problem 1131
 
@@ -18,6 +16,8 @@ functional at most
 Consequently the scaled defect is eventually at least `106 / 105`, so it
 cannot converge to `1`.
 -/
+
+@[expose] public section
 
 namespace Erdos1131
 

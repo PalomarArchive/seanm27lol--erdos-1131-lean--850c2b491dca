@@ -4,8 +4,6 @@ public import Erdos1131.ChebyshevRootSums
 public import Erdos1131.InterpolationTrace
 public import Erdos1131.ChebyshevResolvent
 
-@[expose] public section
-
 /-!
 # The discrete Gram matrix of the Chebyshev comparison nodes
 
@@ -13,6 +11,8 @@ This file identifies the evaluation Gram matrix of the explicit roots of
 `T_(N+1) - (1/6) T_(N-1)` with the finite model matrix used by the
 resolvent estimate.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix
 
@@ -125,7 +125,7 @@ theorem evalGram_eq_modelGram_of_rootSums
         rw [hzero] at htwo
         simp only [modelGram, chebD, chebK, Matrix.add_apply,
           Matrix.smul_apply, smul_eq_mul, Matrix.diagonal_apply_eq,
-          if_pos hpar]
+          ite_eq_left hpar]
         simp [chebDEntry, hj0]
         norm_num at htwo ⊢
         linarith
@@ -139,7 +139,7 @@ theorem evalGram_eq_modelGram_of_rootSums
           rw [hzero] at htwo
           simp only [modelGram, chebD, chebK, Matrix.add_apply,
             Matrix.smul_apply, smul_eq_mul, Matrix.diagonal_apply_eq,
-            if_pos hpar]
+            ite_eq_left hpar]
           simp [chebDEntry, hjNtop, hN0, hhalfN]
           rw [one_div_pow] at htwo
           norm_num at htwo ⊢
@@ -155,7 +155,7 @@ theorem evalGram_eq_modelGram_of_rootSums
           rw [hzero] at htwo
           simp only [modelGram, chebD, chebK, Matrix.add_apply,
             Matrix.smul_apply, smul_eq_mul, Matrix.diagonal_apply_eq,
-            if_pos hpar]
+            ite_eq_left hpar]
           simp [chebDEntry, hj0, hjNtop, hhalf]
           rw [one_div_pow] at htwo
           norm_num at htwo ⊢
@@ -203,7 +203,7 @@ theorem evalGram_eq_modelGram_of_rootSums
         heven _ hdist_pos hdist_below] at htwo
       simp only [modelGram, chebD, chebK, Matrix.add_apply,
         Matrix.smul_apply, smul_eq_mul,
-        Matrix.diagonal_apply, if_neg hjk, if_pos hpar]
+        Matrix.diagonal_apply, ite_eq_right hjk, ite_eq_left hpar]
       norm_num at htwo ⊢
       linarith
   · have hjk : j ≠ k := by
@@ -221,7 +221,7 @@ theorem evalGram_eq_modelGram_of_rootSums
       hodd _ hdist_le (odd_dist_of_not_sameParity hpar)] at htwo
     simp only [modelGram, chebD, chebK, Matrix.add_apply,
       Matrix.smul_apply, smul_eq_mul,
-      Matrix.diagonal_apply, if_neg hjk, if_neg hpar]
+      Matrix.diagonal_apply, ite_eq_right hjk, ite_eq_right hpar]
     linarith
 
 /-- The evaluation Gram matrix of the explicit comparison nodes is exactly
@@ -239,7 +239,7 @@ theorem chebEvalGram_eq_modelGram
     exact sum_chebNodes_T_of_odd hn (by omega) hodd
   · intro r hrpos hrmax
     have h := sum_chebNodes_T_even (n := N + 1) (r := r) hn (by omega)
-    rw [if_neg (Nat.ne_of_gt hrpos)] at h
+    rw [ite_eq_right (Nat.ne_of_gt hrpos)] at h
     exact h
   · have h := sum_chebNodes_T_top (n := N + 1) hn
     simpa [show N + 1 - 1 = N by omega] using h

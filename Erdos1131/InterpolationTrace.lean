@@ -4,14 +4,14 @@ public import Erdos1131.Definitions
 public import Erdos1131.ChebyshevMoment
 public import Erdos1131.ChebyshevBound
 
-@[expose] public section
-
 /-!
 # Interpolation in the Chebyshev basis
 
 This file connects the Lagrange functional to the finite Chebyshev matrices.
 Rows of `chebEvalMatrix x` are nodes and columns are Chebyshev degrees.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Interval Matrix
 open Polynomial
@@ -53,8 +53,8 @@ theorem chebEvalMatrix_det_ne_zero {n : ℕ} (x : Fin n ↪ ℝ) :
     Matrix.det_vandermonde_ne_zero_iff.mpr x.injective
   have hcoeff :
       (Matrix.of (fun (i j : Fin n) ↦ (p j).coeff i.val)).det ≠ 0 := by
-    rw [Matrix.det_of_upperTriangular
-      (Matrix.matrixOfPolynomials_blockTriangular p hdeg)]
+    rw [Matrix.det_of_isUpperTriangular
+      (Matrix.matrixOfPolynomials_isUpperTriangular p hdeg)]
     apply Finset.prod_ne_zero_iff.mpr
     intro j _
     simp only [Matrix.of_apply]
@@ -90,7 +90,8 @@ theorem degree_chebExpansion_lt {n : ℕ} (c : Fin n → ℝ) :
       · exact degree_C_le
       · simp
     _ < (n : WithBot ℕ) := by
-      simpa only [zero_add] using (WithBot.coe_lt_coe.mpr j.isLt)
+      rw [zero_add]
+      exact WithBot.coe_lt_coe.mpr j.isLt
 
 /-- The `k`th Lagrange polynomial has as its Chebyshev coefficients the
 `k`th column of the inverse evaluation matrix. -/
@@ -124,11 +125,11 @@ theorem lagrange_basis_eq_chebExpansion {n : ℕ}
     simp only [Matrix.one_apply]
     by_cases hik : i = k
     · subst i
-      rw [if_pos rfl, basis_eval_self]
-    · rw [if_neg hik, basis_eval_of_ne x hik]
+      rw [ite_eq_left rfl, basis_eval_self]
+    · rw [ite_eq_right hik, basis_eval_of_ne x hik]
   rw [hbasis, ← hentry]
   simp only [Matrix.mul_apply, chebEvalMatrix, chebExpansion,
-    eval_finset_sum, eval_mul, eval_C]
+    eval_finsetSum, eval_mul, eval_C]
   apply Finset.sum_congr rfl
   intro j _
   ring
@@ -175,7 +176,7 @@ theorem integralGram_eq_chebH (N : ℕ) :
   have hparity :=
     even_add_iff_sameParity i.val j.val
   by_cases hsame : ChebyshevBound.SameParity i.val j.val
-  · simp only [if_pos hsame, if_pos (hparity.mpr hsame)]
+  · simp only [ite_eq_left hsame, ite_eq_left (hparity.mpr hsame)]
     have hsum := two_mul_half_add_of_sameParity hsame
     have hdist := two_mul_half_dist_of_sameParity hsame
     have hsum_real :
@@ -199,7 +200,7 @@ theorem integralGram_eq_chebH (N : ℕ) :
             _ = ((i.val : ℝ) - (j.val : ℝ)) ^ 2 :=
               natCast_dist_sq i.val j.val]
     ring
-  · simp only [if_neg hsame, if_neg (mt hparity.mp hsame)]
+  · simp only [ite_eq_right hsame, ite_eq_right (mt hparity.mp hsame)]
 
 /-- The integral of the square of a Chebyshev expansion is its Gram
 quadratic form. -/
@@ -214,7 +215,7 @@ theorem integral_sq_chebExpansion {n : ℕ} (c : Fin n → ℝ) :
             ((T ℝ (i.val : ℤ)).eval t *
               (T ℝ (j.val : ℤ)).eval t) *
             c j := by
-    simp only [chebExpansion, eval_finset_sum, eval_mul, eval_C, pow_two]
+    simp only [chebExpansion, eval_finsetSum, eval_mul, eval_C, pow_two]
     rw [Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro i _
@@ -238,7 +239,7 @@ theorem integral_sq_chebExpansion {n : ℕ} (c : Fin n → ℝ) :
                 ((T ℝ (i.val : ℤ)).eval t *
                   (T ℝ (j.val : ℤ)).eval t) *
                 c j := by
-      rw [intervalIntegral.integral_finset_sum]
+      rw [intervalIntegral.integral_finsetSum]
       intro i _
       apply Continuous.intervalIntegrable
       fun_prop
@@ -250,7 +251,7 @@ theorem integral_sq_chebExpansion {n : ℕ} (c : Fin n → ℝ) :
               c j := by
       apply Finset.sum_congr rfl
       intro i _
-      rw [intervalIntegral.integral_finset_sum]
+      rw [intervalIntegral.integral_finsetSum]
       intro j _
       apply Continuous.intervalIntegrable
       fun_prop
@@ -279,7 +280,7 @@ theorem functional_eq_trace {n : ℕ} (x : Fin n ↪ ℝ) :
         ∑ k : Fin n, ∑ i : Fin n, ∑ j : Fin n,
           B i k * H i j * B j k := by
     unfold functional
-    rw [intervalIntegral.integral_finset_sum]
+    rw [intervalIntegral.integral_finsetSum]
     · simp_rw [lagrange_basis_eq_chebExpansion]
       simp_rw [integral_sq_chebExpansion]
       rfl

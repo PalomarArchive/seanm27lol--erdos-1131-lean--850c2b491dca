@@ -2,8 +2,6 @@ module
 
 public import Erdos1131.ChebyshevBound
 
-@[expose] public section
-
 /-!
 # A first-order lower bound for the Chebyshev trace
 
@@ -11,6 +9,8 @@ This file gives an independent finite estimate for the first correction term.
 The diagonal supplies `N / 2 + O(1)`.  Off the diagonal, the distance part is
 summed geometrically and the Hankel part is absorbed into a uniform constant.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Matrix
 
@@ -20,7 +20,8 @@ open ChebyshevBound
 
 noncomputable section
 
-private abbrev q : ℝ := 1 / 6
+/-- Ratio of the comparison-family perturbation. -/
+abbrev q : ℝ := 1 / 6
 
 def sameParityOffDiag (N : ℕ) (i : Fin (N + 1)) :
     Finset (Fin (N + 1)) :=
@@ -112,7 +113,7 @@ lemma chebH_offDiag_nonpos
     {N : ℕ} {i j : Fin (N + 1)}
     (hj : j ∈ sameParityOffDiag N i) :
     chebH N i j ≤ 0 := by
-  rw [chebH, if_pos (mem_sameParityOffDiag_iff.mp hj).1]
+  rw [chebH, ite_eq_left (mem_sameParityOffDiag_iff.mp hj).1]
   apply add_nonpos
   · apply chebMoment_nonpos
     have hr := dist_half_pos_of_mem_sameParityOffDiag hj
@@ -126,7 +127,7 @@ lemma neg_chebH_offDiag_le_twoThirds
     {N : ℕ} {i j : Fin (N + 1)}
     (hj : j ∈ sameParityOffDiag N i) :
     -chebH N i j ≤ (2 : ℝ) / 3 := by
-  rw [chebH, if_pos (mem_sameParityOffDiag_iff.mp hj).1]
+  rw [chebH, ite_eq_left (mem_sameParityOffDiag_iff.mp hj).1]
   have hr := dist_half_pos_of_mem_sameParityOffDiag hj
   have hsle := dist_half_le_add_half_of_sameParity
     (mem_sameParityOffDiag_iff.mp hj).1
@@ -228,7 +229,7 @@ lemma sum_dist_pow_offDiag_le
     (∑ j ∈ sameParityOffDiag N i,
       q ^ (i.val.dist j.val / 2)) ≤ (2 : ℝ) / 5 := by
   have hi : i ∈ sameParityIndices N i := by
-    simp [sameParityIndices, SameParity]
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
   have hsplit := Finset.sum_erase_add
     (sameParityIndices N i)
     (fun j ↦ q ^ (i.val.dist j.val / 2)) hi
@@ -389,9 +390,9 @@ lemma chebK_symmetric (N : ℕ) (i j : Fin (N + 1)) :
     chebK N i j = chebK N j i := by
   unfold chebK
   by_cases h : SameParity i.val j.val
-  · rw [if_pos h, if_pos (show SameParity j.val i.val from h.symm),
+  · rw [ite_eq_left h, ite_eq_left (show SameParity j.val i.val from h.symm),
       Nat.add_comm, Nat.dist_comm]
-  · rw [if_neg h, if_neg (show ¬SameParity j.val i.val by
+  · rw [ite_eq_right h, ite_eq_right (show ¬SameParity j.val i.val by
       exact fun h' ↦ h h'.symm)]
 
 def traceTerm (N : ℕ) (i j : Fin (N + 1)) : ℝ :=
@@ -461,7 +462,7 @@ lemma neg_chebH_mul_chebK_tail_row_le
       have har := neg_chebMoment_le_third (show 1 ≤ i.val.dist j.val / 2 by omega)
       have hqs : 0 ≤ q ^ ((i.val + j.val) / 2) := by positivity
       have hqr : 0 ≤ q ^ (i.val.dist j.val / 2) := by positivity
-      rw [chebH, if_pos hp, chebK, if_pos hp]
+      rw [chebH, ite_eq_left hp, chebK, ite_eq_left hp]
       have h₁ :
           (-chebMoment ((i.val + j.val) / 2)) *
               q ^ (i.val.dist j.val / 2) ≤
@@ -727,7 +728,7 @@ lemma sum_chebMoment_interior_ge
 
 lemma chebK_diag (N : ℕ) (i : Fin (N + 1)) :
     chebK N i i = (q ^ i.val + 1) / 2 := by
-  rw [chebK, if_pos (show SameParity i.val i.val from rfl),
+  rw [chebK, ite_eq_left (show SameParity i.val i.val from rfl),
     Nat.dist_self, Nat.zero_div]
   have hii : (i.val + i.val) / 2 = i.val := by omega
   rw [hii, pow_zero]
@@ -840,7 +841,7 @@ lemma traceTerm_zero_of_not_sameParity
     {N : ℕ} {i j : Fin (N + 1)}
     (h : ¬SameParity i.val j.val) :
     traceTerm N i j = 0 := by
-  rw [traceTerm, chebH, if_neg h]
+  rw [traceTerm, chebH, ite_eq_right h]
   ring
 
 lemma sum_traceTerm_row_eq_diag_add_offDiag
@@ -849,7 +850,7 @@ lemma sum_traceTerm_row_eq_diag_add_offDiag
       traceTerm N i i +
         ∑ j ∈ sameParityOffDiag N i, traceTerm N i j := by
   have hi : i ∈ sameParityIndices N i := by
-    simp [sameParityIndices, SameParity]
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
   have hrestrict :
       (∑ j ∈ sameParityIndices N i, traceTerm N i j) =
         ∑ j : Fin (N + 1), traceTerm N i j := by

@@ -81,3 +81,5 @@ a rendered version at
 ## License
 
 Apache-2.0; see [`LICENSE`](LICENSE).
+
+The registry branch incorporates Mathlib compatibility fixes from [@Ciphore’s port of this proof](https://github.com/lefttosolve2/open-math-agents/blob/2654f08725d4d8bdd14d3bf0dc7f245bdeae2969/proofs/erdos-1131.lean), including the antidiagonal API and two finite-set and degree arguments.

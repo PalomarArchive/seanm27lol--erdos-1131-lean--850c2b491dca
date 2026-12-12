@@ -2,8 +2,6 @@ module
 
 public import Erdos1131.ChebyshevResolvent
 
-@[expose] public section
-
 /-!
 # The finite comparison inequality
 
@@ -11,6 +9,8 @@ The root and interpolation calculations reduce the analytic functional to the
 trace of the inverse of `modelGram`.  This file combines the exact resolvent
 identity with the three scalar estimates used in the final disproof.
 -/
+
+@[expose] public section
 
 namespace Erdos1131.FiniteComparison
 

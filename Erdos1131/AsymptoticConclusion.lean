@@ -2,8 +2,6 @@ module
 
 public import Erdos1131.DisproofBridge
 
-@[expose] public section
-
 /-!
 # The explicit finite estimate implies the asymptotic contradiction
 
@@ -11,6 +9,8 @@ This file isolates the final elementary calculation.  The analytic and matrix
 parts of the proof only need to supply the displayed upper bound on the
 functional of an admissible comparison family.
 -/
+
+@[expose] public section
 
 namespace Erdos1131
 

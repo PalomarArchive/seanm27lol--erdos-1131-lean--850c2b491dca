@@ -2,8 +2,6 @@ module
 
 public import Mathlib
 
-@[expose] public section
-
 /-!
 # Definitions and elementary facts for Erdős Problem 1131
 
@@ -11,6 +9,8 @@ The node configuration is represented by an embedding `Fin n ↪ ℝ`, so
 pairwise distinctness is part of the type.  The extremal value is an infimum;
 no attainment is assumed.
 -/
+
+@[expose] public section
 
 open scoped BigOperators Interval
 open Filter Set

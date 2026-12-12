@@ -2,8 +2,6 @@ module
 
 public import Mathlib
 
-@[expose] public section
-
 /-!
 # The finite Chebyshev comparison estimate
 
@@ -16,6 +14,8 @@ The central matrices below are indexed by the Chebyshev degrees `0, ..., N`.
 bounded part of the evaluation Gram matrix, and `chebDInv` is the inverse of
 its diagonal part.
 -/
+
+@[expose] public section
 
 open scoped BigOperators
 
@@ -169,7 +169,7 @@ theorem chebH_diag (N : ℕ) (i : Fin (N + 1)) :
   have hii : (i.val + i.val) / 2 = i.val := by
     rw [← Nat.two_mul i.val, Nat.mul_div_cancel_left]
     norm_num
-  rw [chebH, if_pos (show SameParity i.val i.val from rfl)]
+  rw [chebH, ite_eq_left (show SameParity i.val i.val from rfl)]
   rw [hii, Nat.dist_self, Nat.zero_div, chebMoment_zero, add_comm]
 
 theorem trace_chebH_mul_chebDInv_eq_sum (N : ℕ) :

@@ -2,8 +2,6 @@ module
 
 public import Erdos1131.Definitions
 
-@[expose] public section
-
 /-!
 # From an explicit comparison family to the disproof
 
@@ -11,6 +9,8 @@ This file contains no asymptotic orthogonal-polynomial input.  It isolates the
 order-theoretic step saying that an eventual admissible comparison family with
 scaled defect at least `106 / 105` rules out convergence to `1`.
 -/
+
+@[expose] public section
 
 open Filter Set
 

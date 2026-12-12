@@ -2,8 +2,6 @@ module
 
 public import Erdos1131.ChebyshevFamily
 
-@[expose] public section
-
 /-!
 # Root sums for the explicit Chebyshev comparison nodes
 
@@ -11,13 +9,16 @@ This file identifies the roots of `chebQ` with the chosen real nodes and
 computes the Chebyshev moments of those roots.
 -/
 
+@[expose] public section
+
 open scoped BigOperators
 
 namespace Erdos1131
 
 open Polynomial Polynomial.Chebyshev
 
-private noncomputable def chebNodeMultiset {n : ℕ} (hn : 2 ≤ n) : Multiset ℝ :=
+/-- Multiset of nodes in the Chebyshev comparison configuration. -/
+noncomputable def chebNodeMultiset {n : ℕ} (hn : 2 ≤ n) : Multiset ℝ :=
   Finset.univ.1.map (chebNodes n hn)
 
 private theorem chebNodeMultiset_nodup {n : ℕ} (hn : 2 ≤ n) :
@@ -352,7 +353,7 @@ private noncomputable def rootPowerSum (p : ℂ[X]) (m : ℕ) : ℂ :=
 private theorem rootPowerSum_newton_raw (p : ℂ[X]) {k : ℕ} (hk : 0 < k) :
     rootPowerSum p k =
       (-1 : ℂ) ^ (k + 1) * k * p.roots.esymm k -
-        ∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+        ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
           (-1 : ℂ) ^ a.1 * p.roots.esymm a.1 *
             rootPowerSum p a.2 := by
   let s := p.roots
@@ -416,7 +417,7 @@ private theorem rootPowerSum_newton (p : ℂ[X]) (hp : p.Monic)
     {k : ℕ} (hk : 0 < k) (hkdeg : k ≤ p.natDegree) :
     rootPowerSum p k =
       -(k : ℂ) * p.coeff (p.natDegree - k) -
-        ∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+        ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
           p.coeff (p.natDegree - a.1) * rootPowerSum p a.2 := by
   have hv (j : ℕ) (hj : j ≤ p.natDegree) :
       (-1 : ℂ) ^ j * p.roots.esymm j =
@@ -429,17 +430,17 @@ private theorem rootPowerSum_newton (p : ℂ[X]) (hp : p.Monic)
   rw [rootPowerSum_newton_raw p hk]
   calc
     (-1 : ℂ) ^ (k + 1) * k * p.roots.esymm k -
-          ∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+          ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
             (-1 : ℂ) ^ a.1 * p.roots.esymm a.1 *
               rootPowerSum p a.2 =
         -(k : ℂ) * ((-1 : ℂ) ^ k * p.roots.esymm k) -
-          ∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+          ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
             ((-1 : ℂ) ^ a.1 * p.roots.esymm a.1) *
               rootPowerSum p a.2 := by
       rw [pow_succ]
       ring
     _ = -(k : ℂ) * p.coeff (p.natDegree - k) -
-          ∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+          ∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
             p.coeff (p.natDegree - a.1) *
               rootPowerSum p a.2 := by
       rw [hv k hkdeg]
@@ -461,7 +462,7 @@ private theorem complexLiftedChebQ_coeff_from_top {n k : ℕ}
   have htwo : (2 * n - k = 2) ↔ k = 2 * n - 2 := by omega
   have hzero : 2 * n - k ≠ 0 := by omega
   rw [complexLiftedChebQ_coeff]
-  simp only [htop, hnext, htwo, hzero, if_false]
+  simp only [htop, hnext, htwo, hzero, ite_false]
   split_ifs <;> ring
 
 private theorem complexLiftedChebQ_coeff_inner {n j k : ℕ}
@@ -473,19 +474,19 @@ private theorem complexLiftedChebQ_coeff_inner {n j k : ℕ}
   have htwo : 2 * n - j ≠ 2 := by omega
   have hzero : 2 * n - j ≠ 0 := by omega
   rw [complexLiftedChebQ_coeff]
-  simp only [htop, hnext, htwo, hzero, if_false]
+  simp only [htop, hnext, htwo, hzero, ite_false]
   split_ifs <;> ring
 
 private theorem complexLiftedChebQ_newton_inner_sum {n k : ℕ}
     (hk : 3 ≤ k) (hkmax : k ≤ 2 * n - 2) :
-    (∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+    (∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
         (complexLiftedChebQ n).coeff (2 * n - a.1) *
           rootPowerSum (complexLiftedChebQ n) a.2) =
       -(1 / 6 : ℂ) * complexLiftedPowerSum n (k - 2) := by
   have hpair :
       (2, k - 2) ∈
-        (Finset.antidiagonal k).filter (fun a ↦ a.1 ∈ Set.Ioo 0 k) := by
-    simp only [Finset.mem_filter, Finset.mem_antidiagonal, Set.mem_Ioo]
+        (Finset.HasAntidiagonal.antidiagonal k).filter (fun a ↦ a.1 ∈ Set.Ioo 0 k) := by
+    simp only [Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal, Set.mem_Ioo]
     omega
   rw [Finset.sum_eq_single_of_mem (2, k - 2) hpair]
   · rw [complexLiftedChebQ_coeff_inner (j := 2) (k := k)
@@ -502,7 +503,7 @@ private theorem complexLiftedChebQ_newton_inner_sum {n k : ℕ}
       apply Prod.ext
       · exact hj
       · have hadi : a.1 + a.2 = k :=
-          Finset.mem_antidiagonal.mp ha'.1
+          Finset.HasAntidiagonal.mem_antidiagonal.mp ha'.1
         omega
     simp [hjne]
 
@@ -529,7 +530,7 @@ private theorem complexLiftedPowerSum_recurrence {n k : ℕ}
 
 private theorem complexLiftedChebQ_newton_inner_sum_small {n k : ℕ}
     (hk : 0 < k) (hksmall : k ≤ 2) (hkmax : k ≤ 2 * n - 2) :
-    (∑ a ∈ Finset.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
+    (∑ a ∈ Finset.HasAntidiagonal.antidiagonal k with a.1 ∈ Set.Ioo 0 k,
         (complexLiftedChebQ n).coeff (2 * n - a.1) *
           rootPowerSum (complexLiftedChebQ n) a.2) = 0 := by
   apply Finset.sum_eq_zero
@@ -597,7 +598,7 @@ private theorem complexLiftedPowerSum_of_odd {n m : ℕ}
       rw [complexLiftedPowerSum_recurrence hn (k := 2 * (r + 1) + 1)
         (by omega) hm]
       have htop : 2 * (r + 1) + 1 ≠ 2 * n - 2 := by omega
-      rw [if_neg htop]
+      rw [ite_eq_right htop]
       rw [show 2 * (r + 1) + 1 - 2 = 2 * r + 1 by omega,
         ih hn (by omega)]
       ring
@@ -615,7 +616,7 @@ private theorem complexLiftedPowerSum_even_lt_top {n r : ℕ}
       · rw [complexLiftedPowerSum_recurrence hn (k := 2 * (r + 1))
           (by omega) (by omega)]
         have htop : 2 * (r + 1) ≠ 2 * n - 2 := by omega
-        rw [if_neg htop]
+        rw [ite_eq_right htop]
         rw [show 2 * (r + 1) - 2 = 2 * r by omega,
           ih hn (by omega) (by omega)]
         rw [pow_succ]
@@ -629,7 +630,7 @@ private theorem complexLiftedPowerSum_top {n : ℕ} (hn : 2 ≤ n) :
   · rw [complexLiftedPowerSum_two_at_two]
     ring
   · rw [complexLiftedPowerSum_recurrence (by omega)
-      (k := 2 * n - 2) (by omega) le_rfl, if_pos rfl]
+      (k := 2 * n - 2) (by omega) le_rfl, ite_eq_left rfl]
     rw [show 2 * n - 2 - 2 = 2 * (n - 2) by omega,
       complexLiftedPowerSum_even_lt_top (by omega) (by omega) le_rfl]
     rw [show n - 1 = (n - 2) + 1 by omega, pow_succ]
@@ -654,7 +655,7 @@ theorem sum_chebNodes_T_even {n r : ℕ} (hn : 2 ≤ n)
   by_cases hrzero : r = 0
   · subst r
     simp [T_zero]
-  · rw [if_neg hrzero]
+  · rw [ite_eq_right hrzero]
     have h := complexLiftedPowerSum_eq_two_mul_nodeSum hn (2 * r)
     rw [complexLiftedPowerSum_even_lt_top hn (Nat.pos_of_ne_zero hrzero) hr] at h
     apply Complex.ofReal_injective
