@@ -1,6 +1,10 @@
-import Erdos1131.ChebyshevRootSums
-import Erdos1131.InterpolationTrace
-import Erdos1131.ChebyshevResolvent
+module
+
+public import Erdos1131.ChebyshevRootSums
+public import Erdos1131.InterpolationTrace
+public import Erdos1131.ChebyshevResolvent
+
+@[expose] public section
 
 /-!
 # The discrete Gram matrix of the Chebyshev comparison nodes

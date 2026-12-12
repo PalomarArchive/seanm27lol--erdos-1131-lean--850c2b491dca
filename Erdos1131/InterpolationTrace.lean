@@ -1,6 +1,10 @@
-import Erdos1131.Definitions
-import Erdos1131.ChebyshevMoment
-import Erdos1131.ChebyshevBound
+module
+
+public import Erdos1131.Definitions
+public import Erdos1131.ChebyshevMoment
+public import Erdos1131.ChebyshevBound
+
+@[expose] public section
 
 /-!
 # Interpolation in the Chebyshev basis

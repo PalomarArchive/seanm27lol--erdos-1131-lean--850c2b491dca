@@ -1,7 +1,11 @@
-import Erdos1131.AsymptoticConclusion
-import Erdos1131.ChebyshevFirstOrder
-import Erdos1131.ChebyshevGram
-import Erdos1131.FiniteComparison
+module
+
+public import Erdos1131.AsymptoticConclusion
+public import Erdos1131.ChebyshevFirstOrder
+public import Erdos1131.ChebyshevGram
+public import Erdos1131.FiniteComparison
+
+@[expose] public section
 
 /-!
 # Erdős Problem 1131

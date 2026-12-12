@@ -1,4 +1,8 @@
-import Erdos1131.ChebyshevBound
+module
+
+public import Erdos1131.ChebyshevBound
+
+@[expose] public section
 
 /-!
 # Exact resolvent algebra for the Chebyshev comparison matrix

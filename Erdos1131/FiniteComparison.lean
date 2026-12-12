@@ -1,4 +1,8 @@
-import Erdos1131.ChebyshevResolvent
+module
+
+public import Erdos1131.ChebyshevResolvent
+
+@[expose] public section
 
 /-!
 # The finite comparison inequality

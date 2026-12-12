@@ -1,4 +1,8 @@
-import Erdos1131.ChebyshevFamily
+module
+
+public import Erdos1131.ChebyshevFamily
+
+@[expose] public section
 
 /-!
 # Root sums for the explicit Chebyshev comparison nodes

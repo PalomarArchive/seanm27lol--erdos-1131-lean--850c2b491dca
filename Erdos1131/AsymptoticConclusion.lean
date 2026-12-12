@@ -1,4 +1,8 @@
-import Erdos1131.DisproofBridge
+module
+
+public import Erdos1131.DisproofBridge
+
+@[expose] public section
 
 /-!
 # The explicit finite estimate implies the asymptotic contradiction

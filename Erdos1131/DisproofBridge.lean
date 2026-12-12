@@ -1,4 +1,8 @@
-import Erdos1131.Definitions
+module
+
+public import Erdos1131.Definitions
+
+@[expose] public section
 
 /-!
 # From an explicit comparison family to the disproof

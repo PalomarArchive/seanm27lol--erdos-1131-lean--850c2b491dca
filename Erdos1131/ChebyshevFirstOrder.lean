@@ -1,4 +1,8 @@
-import Erdos1131.ChebyshevBound
+module
+
+public import Erdos1131.ChebyshevBound
+
+@[expose] public section
 
 /-!
 # A first-order lower bound for the Chebyshev trace

@@ -1,7 +1,11 @@
-import Erdos1131.Definitions
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
-import Mathlib.RingTheory.Polynomial.Vieta
-import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+module
+
+public import Erdos1131.Definitions
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema
+public import Mathlib.RingTheory.Polynomial.Vieta
+public import Mathlib.RingTheory.MvPolynomial.Symmetric.NewtonIdentities
+
+@[expose] public section
 
 /-!
 # The explicit Chebyshev comparison nodes

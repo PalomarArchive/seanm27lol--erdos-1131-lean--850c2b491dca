@@ -1,0 +1,36 @@
+project:
+  name: "A Chebyshev disproof of the proposed limit in Erdős Problem 1131(ii)"
+  authors: ["Sean Mahdavian"]
+  responsible_maintainers: ["Sean Mahdavian"]
+  license: Apache-2.0
+  description: >-
+    For n distinct nodes in [-1,1], let M(n) be the infimum of the integral
+    of the sum of squares of their Lagrange basis polynomials. Using the roots
+    of T_(N+1) - T_(N-1)/6 as comparison nodes, the Lean proof establishes
+    (N+1)(2-M(N+1)) ≥ 106/105 for all sufficiently large N. This disproves
+    the proposed limit one. The exact minimum and sharp asymptotic coefficient
+    are outside the scope of this argument.
+classification:
+  arxiv: [math.CA]
+  msc2020: ["41A05", "33C45"]
+sources:
+  - type: web discussion
+    title: "Erdős Problem 1131"
+    url: https://www.erdosproblems.com/1131
+    relationship: background
+  - type: other
+    title: "A Lean disproof of Erdős Problem 1131 (original Chebyshev construction)"
+    url: https://github.com/seanm27lol/erdos-1131-lean/blob/31574acf09ae50430c08da92288800fe7d26c7fd/SOLUTION.md
+    relationship: formalizes
+related_formalizations:
+  - title: "Ryan Pettry's Lean proof of the sharp first-order asymptotic"
+    url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000011
+    note: "Separate formalization of a stronger result."
+automation:
+  methods:
+    - method: agent
+      tool_setup: OpenAI Codex
+      notes: "Mathematical search, proof development, Lean implementation, testing, documentation and registry preparation for Sean Mahdavian."
+review:
+  status: unchecked
+  notes: "The original proof passed repository CI. No separate human review of this registry package is claimed."
