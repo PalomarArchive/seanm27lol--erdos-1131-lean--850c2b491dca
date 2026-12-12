@@ -28,6 +28,13 @@ related_formalizations:
     title: "Ryan Pettry's Lean proof of the sharp first-order asymptotic"
     url: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-03-000011
     note: "Separate formalization of a stronger result."
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/2654f08725d4d8bdd14d3bf0dc7f245bdeae2969/proofs/erdos-1131.lean"
+    relationship: builds-on
+    note: >-
+      Ciphore ported Sean Mahdavian's original Chebyshev disproof to Open Math
+      Agents. This version adopts Mathlib compatibility fixes from that port
+      for the antidiagonal API, membership in the filtered finite set of
+      same-parity indices, and the degree bound in degree_chebExpansion_lt.
 automation:
   methods:
     - method: agent
