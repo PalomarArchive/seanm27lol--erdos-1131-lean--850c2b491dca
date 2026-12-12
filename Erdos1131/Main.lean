@@ -1,3 +1,8 @@
+/-
+Copyright (c) 2026 Sean Mahdavian. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Sean Mahdavian
+-/
 module
 
 public import Erdos1131.AsymptoticConclusion

@@ -27,17 +27,13 @@ which contradicts convergence to `1`.
 
 ## Reproducing the proof
 
-The development is pinned to:
+The original disproof used Lean and Mathlib 4.28.0. This Palomar branch
+uses Lean 4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 
-- Lean `4.28.0`, commit
-  `7e01a1bf5c70fc6167d49c345d3bf80596e9a79b`;
-- mathlib `v4.28.0`, commit
-  `8f9d9cff6bd728b17a24e163c9402775d9e6a365`.
+From a clean checkout with Elan installed, run:
 
-From a clean checkout with `elan` and `lake` installed:
-
-```text
-lake update
+```sh
+lake exe cache get
 lake --wfail build
 ```
 
@@ -54,8 +50,7 @@ Erdos1131.not_erdos_1131 :
   ¬ Tendsto Erdos1131.scaledDefect atTop (nhds 1)
 ```
 
-The project contains no `sorry`, `admit`, added axiom, or unsafe escape
-hatch.
+The solution modules contain no `sorry` or `admit`. Palomar compares their proved declarations against the two theorem statements in `Challenge.lean`.
 
 ## Proof map
 
